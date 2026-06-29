@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세계 평화와 국제사회 개념 테스트</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;padding:30px}
+.container{max-width:900px;margin:auto;background:#fff;padding:30px;border-radius:12px}
+.question{margin:20px 0;padding:15px;background:#fafafa;border-left:5px solid #4a90e2}
+input{width:100%;padding:10px}button{padding:12px 28px}
+.correct{color:green}.wrong{color:red}
+</style></head><body><div class="container">
+<h1>세계 평화와 국제사회 개념 테스트</h1><div id="quiz"></div>
+<button onclick="gradeQuiz()">채점하기</button><h2 id="result"></h2></div>
+<script>
+const questions=[
+{q:"외국인이 다른 나라의 영토에 도착했을 때 평화롭게 행동하는 한 적대적으로 대우받지 않을 권리이다.",a:["환대권"]},
+{q:"사회의 기본 제도가 공정으로서의 정의의 원칙에 따라 운영되며, 사회 구성원 모두가 이를 알고 있는 사회이다.",a:["질서 정연한 사회"]},
+{q:"정부를 비롯한 공공 기관이 개발도상국의 경제 발전과 사회 복지 증진을 위해 제공하는 원조이다.",a:["공적 개발 원조","공적개발원조","oda"]},
+{q:"롤스가 국가(states)를 대신하여 사용한 개념으로, 도덕성과 정의관을 갖추고 적절한 정치적 헌법 아래 살아가는 집단이다.",a:["만민"]},
+{q:"노르웨이의 평화학자로 적극적 평화를 강조한 인물이다.",a:["갈퉁"]},
+{q:"인종·종교·정치적 박해나 기후 위기를 피해 다른 나라나 지역으로 탈출한 사람이다.",a:["난민"]},
+{q:"국가나 민족을 넘어 인류 전체를 하나의 공동체로 보고 보편적 가치를 추구하는 사상이다.",a:["세계시민주의"]},
+{q:"세계 각국의 경찰이 국제 범죄를 방지하고 범죄 진압에 협력하기 위해 만든 조직이며 인터폴이라고도 한다.",a:["국제 형사 경찰 기구","국제형사경찰기구","icpo","인터폴"]},
+{q:"정치적·문화적 전통과 인적 자본, 기술 수준, 물질적·과학기술적 자원이 부족하여 질서 정연한 사회가 되기 어려운 사회이다.",a:["고통받는 사회"]},
+{q:"독일 출신 미국 정치학자로 『과학적 인간과 권력 정치』, 『국가 간의 정치』를 저술하였다.",a:["모겐소"]},
+{q:"칸트가 제시한 것으로, 평화는 단순한 휴전이 아니라 평화 연맹을 통해 이루어져야 하며 상비군은 점차 폐지해야 한다고 주장한 내용이다.",a:["영원한 평화를 위한 예비 조항","영원한 평화를 위한 예비조항"]}
+];
+questions.sort(()=>Math.random()-0.5);
+const quiz=document.getElementById("quiz");
+questions.forEach((x,i)=>quiz.innerHTML+=`<div class="question"><b>${i+1}. ${x.q}</b><br><input id="q${i}"><div id="a${i}"></div></div>`);
+function gradeQuiz(){let s=0;questions.forEach((x,i)=>{let u=document.getElementById("q"+i).value.replace(/\s/g,"").toLowerCase();let ok=x.a.some(v=>u===v.replace(/\s/g,"").toLowerCase());document.getElementById("a"+i).innerHTML=ok?'<span class="correct">✔ 정답</span>':'<span class="wrong">✘ 정답: '+x.a[0]+'</span>';if(ok)s++;});document.getElementById("result").textContent=`점수: ${s}/${questions.length}`;}
+</script></body></html>
